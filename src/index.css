@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 60% 98%;
+    --foreground: 220 45% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 45% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 45% 16%;
+
+    --primary: 219 78% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 48% 93%;
+    --secondary-foreground: 220 40% 25%;
+
+    --muted: 216 34% 92%;
+    --muted-foreground: 220 18% 42%;
+
+    --accent: 214 90% 46%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 30% 86%;
+    --input: 216 30% 86%;
+    --ring: 219 78% 34%;
+
+    --radius: 0.75rem;
+
+    /* Dozi Pro custom tokens */
+    --sidebar-bg: 220 56% 17%;
+    --sidebar-fg: 215 40% 92%;
+    --sidebar-hover: 219 45% 24%;
+    --sidebar-active: 217 86% 44%;
+    --sidebar-muted: 214 24% 68%;
+
+    --chat-bg: 214 58% 96%;
+    --chat-bubble-out: 218 79% 38%;
+    --chat-bubble-out-fg: 0 0% 100%;
+    --chat-bubble-in: 0 0% 100%;
+    --chat-bubble-in-fg: 220 45% 16%;
+
+    --online: 145 72% 46%;
+    --typing: 217 86% 44%;
+
+    --sidebar-background: 220 56% 17%;
+    --sidebar-foreground: 215 40% 92%;
+    --sidebar-primary: 217 86% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 45% 24%;
+    --sidebar-accent-foreground: 215 40% 92%;
+    --sidebar-border: 218 36% 26%;
+    --sidebar-ring: 217 86% 44%;
+  }
+
+  .dark {
+    --background: 220 62% 8%;
+    --foreground: 216 40% 94%;
+
+    --card: 219 48% 12%;
+    --card-foreground: 216 40% 94%;
+
+    --popover: 219 48% 12%;
+    --popover-foreground: 216 40% 94%;
+
+    --primary: 216 82% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 219 32% 19%;
+    --secondary-foreground: 215 28% 86%;
+
+    --muted: 219 30% 18%;
+    --muted-foreground: 215 16% 64%;
+
+    --accent: 214 92% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 219 26% 22%;
+    --input: 219 26% 22%;
+    --ring: 216 82% 56%;
+
+    --sidebar-bg: 220 62% 9%;
+    --sidebar-fg: 216 30% 88%;
+    --sidebar-hover: 219 42% 15%;
+    --sidebar-active: 216 82% 56%;
+    --sidebar-muted: 216 18% 62%;
+
+    --chat-bg: 220 48% 10%;
+    --chat-bubble-out: 217 72% 34%;
+    --chat-bubble-out-fg: 0 0% 100%;
+    --chat-bubble-in: 219 30% 16%;
+    --chat-bubble-in-fg: 216 40% 94%;
+
+    --online: 145 72% 46%;
+    --typing: 216 82% 56%;
+
+    --sidebar-background: 220 62% 9%;
+    --sidebar-foreground: 216 30% 88%;
+    --sidebar-primary: 216 82% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 42% 15%;
+    --sidebar-accent-foreground: 216 30% 88%;
+    --sidebar-border: 219 30% 16%;
+    --sidebar-ring: 216 82% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 20px;
+  }
+
+  .chat-wallpaper {
+    background-color: hsl(var(--chat-bg));
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2390a4ae' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
